@@ -1,0 +1,133 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Tajawal", system-ui, sans-serif;
+
+  /* ورق، حبر، خطوط */
+  --color-paper: #f4f6f0;
+  --color-ink: #2b3a28;
+  --color-ink-body: #44513f;
+  --color-ink-soft: #576150;
+  --color-line: #d8ddd0;
+
+  /* زيتون: اللون الأساسي */
+  --color-leaf-50: #eef3e8;
+  --color-leaf-100: #dce6d0;
+  --color-leaf-600: #4a6b3a;
+  --color-leaf-700: #3a5530;
+
+  /* سُمّاق: المفقود */
+  --color-sumac-50: #fbeeec;
+  --color-sumac-100: #f3d4d0;
+  --color-sumac-600: #a3302b;
+  --color-sumac-700: #85241f;
+
+  /* بحر غزة: الموجود */
+  --color-sea-50: #e7f2f3;
+  --color-sea-100: #cbe3e6;
+  --color-sea-600: #1f6f78;
+  --color-sea-700: #175962;
+
+  /* بطاقة الأمانات */
+  --color-grommet: #bfaf85;
+  --color-manila: #efe6cc;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-leaf-600);
+  outline-offset: 2px;
+}
+
+@layer components {
+/* ── بطاقة الأمانات: العنصر المميز للتصميم ── */
+.tag-shell {
+  filter: drop-shadow(0 0 0.6px #b9c0ae) drop-shadow(0 1px 0 #cfd5c4);
+}
+.tag {
+  --cut: 16px;
+  clip-path: polygon(var(--cut) 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, 0 100%, 0 var(--cut));
+  background: #fff;
+}
+.tag-hole {
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: var(--color-paper);
+  box-shadow: 0 0 0 3px var(--color-grommet), inset 0 1px 1px rgb(0 0 0 / 0.15);
+}
+.tag-perforation {
+  height: 0;
+  border-top: 2px dashed var(--color-line);
+}
+
+/* الختم: نوع البلاغ */
+.stamp {
+  display: inline-block;
+  border: 1.5px solid currentColor;
+  border-radius: 4px;
+  padding: 1px 8px 0;
+  font-weight: 800;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  transform: rotate(-2deg);
+}
+}
+
+/* اللحظة المتحركة الوحيدة: رسم الخيط في الرئيسية */
+.thread-draw {
+  stroke-dasharray: 600;
+  stroke-dashoffset: 600;
+  animation: thread 1.4s 0.2s ease-out forwards;
+}
+.tag-swing {
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+  animation: swing 1.6s 0.9s ease-out both;
+}
+/* استجابة لفعل المستخدم: ظهور الإشعار المنبثق */
+.toast-in {
+  animation: toast-in 0.25s ease-out;
+}
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@keyframes thread {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes swing {
+  0% {
+    transform: rotate(0);
+  }
+  30% {
+    transform: rotate(3deg);
+  }
+  60% {
+    transform: rotate(-1.5deg);
+  }
+  100% {
+    transform: rotate(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .thread-draw {
+    stroke-dashoffset: 0;
+  }
+}
